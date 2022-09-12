@@ -20,7 +20,7 @@
 
 - 이벤트 바인딩
 
-![스크린샷 2022-04-28 오후 11.14.38.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/1f712811-0c73-411b-a815-f67b92b25631/스크린샷_2022-04-28_오후_11.14.38.png)
+![image](https://user-images.githubusercontent.com/49009864/189587547-1acf73d9-e147-40d2-9c2b-d6bef80e36a4.png)
 
 SPA의 기본적인 동작은 루트 엘리먼트 내 컴포넌트를 선택적으로 렌더링하며 라우팅하는 것입니다.
 
@@ -33,25 +33,25 @@ SPA의 경로가 바뀔 때마다 렌더링되는 컴포넌트들이 달라지�
 
 - idle time 실행
 
-![렌더링사이클.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/4c62e167-7c92-4077-86a0-9c1107a67467/렌더링사이클.png)
+![image](https://user-images.githubusercontent.com/49009864/189587628-00f691c5-176a-4042-8da6-8e2be2e26f84.png)
 
 브라우저의 렌더링 사이클은 크게 4단계로 이루어져 있습니다.
 
 HTML을 파싱하는 단계, 적용될 스타일을 계산하는 단계, HTML과 계산된 스타일을 통해 레이어 트리를 구성하는 단계, 마지막으로 레이어 트리를 통해 실제 브라우저 화면에 반영하는 페인트 단계가 있습니다.
 
-![프레임드랍.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a7f9fbba-963e-4050-b761-bcd9310febde/프레임드랍.png)
+![image](https://user-images.githubusercontent.com/49009864/189587660-c7d638cc-d2a6-42ef-a49f-007e2e72a749.png)
 
 브라우저의 렌더링은 메인스레드에서 진행되므로, 작업이 다음 렌더링 시간까지 끝나지 않는다면, 프레임 드랍이 일어나 사용자 경험에 부정적 영향을 끼칠 수 있습니다.
 
 User-behavior-tracker는 내부적으로 requestIdleCallback을 통해 사용자 행동 분석 및 로깅이 렌더링을 방해하지 않도록 idle time에만 실행되도록 구현하였습니다. 또한 requestIdleCallback을 지원하지 않는 브라우저(ex. safari)를 위한 폴리필도 구현하였습니다.
 
-![플러그인구조.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/a01c6498-be5a-4d34-b881-0db582a2153a/플러그인구조.png)
+![image](https://user-images.githubusercontent.com/49009864/189587722-25a01763-1ce9-45b4-a3c8-4ae74535b819.png)
 
 **Push Event**로 시작되는 거의 모든 작업들은 메시지 콜백과 requestIdleCallback을 통해 구현된 **Work Until Deadline**을 통해서 idle time에만 실행되므로 프레임 드랍을 최소화할 수 있습니다.
 
 1. **키보드 입력**
 
-![키보드이벤트.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2f87b822-525f-4962-88b1-e71e27e20b1b/키보드이벤트.png)
+![image](https://user-images.githubusercontent.com/49009864/189587769-72822802-cd81-48d7-b8fe-9a1c0d093cf2.png)
 
 키보드의 모든 입력이 아닌 입력이 멈춘 후 일정 시간이 지났을 때 이벤트를 처리합니다. 키 입력 시점이 아닌 idle time에 이벤트를 처리하기 때문에 입력하는 input target에 대한 정보를 잃어버릴 수 있습니다. 이를 위해 Push 단계에서 input target에 대한 정보를 이벤트 내에 저장합니다.
 
@@ -65,7 +65,7 @@ User-behavior-tracker는 내부적으로 requestIdleCallback을 통해 사용자
 
 특정 이미지에 대해 관심이 있는지 없는지는 해당 이미지 프레임 내에 포인터가 머무르는 시간을 통해 알아냅니다.
 
-![앵커.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/2324da13-9649-47ab-a3f5-cb2fd5eceb86/앵커.png)
+![image](https://user-images.githubusercontent.com/49009864/189587941-a83e5754-4d6c-4c30-a73a-e3905ca318b9.png)
 
 다만 포인터가 머무르는 태그가 이미지일 수도 있고 이미지를 감싸고 있는 컨테이너인 경우도 있습니다. 트리 워커를 통해 포인터가 머무르는 태그 내 이미지에 접근하여 이미지를 감싸는 컨테이너의 형태와 관계 없이 이미지 정보를 획득할 수 있도록 구현하였습니다.
 
