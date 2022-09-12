@@ -4,8 +4,6 @@
 
 키보드입력, 페이지 이동, 텍스트 드래그, 탭 이탈-복귀, 창 이탈-복귀, 이미지 선택 등의 사용자의 행동을 추적합니다.
 
-깃허브([https://github.com/kokocan12/user-behavior-tracker](https://github.com/kokocan12/user-behavior-tracker))
-
 데모([https://bucolic-pie-ca1277.netlify.app/](https://bucolic-pie-ca1277.netlify.app/))
 
 ### 구현 시 고려했던 것들
